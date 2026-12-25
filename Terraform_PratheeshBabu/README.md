@@ -44,13 +44,15 @@ Terraform_PratheeshBabu/
 │   ├── frontend/
 │   └── compose.yaml
 ├── Part-1/
-│   ├── Terraform configuration files
-│   └── terraform.tfvars.example
 ├── Part-2/
-│   ├── Terraform configuration files
-│   ├── frontend-app.tar.gz
-│   └── terraform.tfvars.example
 ├── Part-3/
-│   └── Terraform configuration files
 ├── Documentation/
 └── README.md
+```
+
+## GitHub Repository
+
+**Repository URL:**  
+https://github.com/pratheeshbabus/AWS_PratheeshBabu
+
+**Terraform Assignment Folder:** `Terraform_PratheeshBabu`
