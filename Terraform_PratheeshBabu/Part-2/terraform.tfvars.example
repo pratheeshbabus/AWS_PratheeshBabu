@@ -1,0 +1,8 @@
+aws_region            = "ap-south-1"
+frontend_instance_type = "t2.micro"
+backend_instance_type  = "t2.micro"
+root_volume_size       = 8
+allowed_ssh_cidr       = "YOUR_PUBLIC_IP/32"
+frontend_port          = 3000
+backend_port           = 5000
+project_name           = "Tutedude-Terraform-Part2"

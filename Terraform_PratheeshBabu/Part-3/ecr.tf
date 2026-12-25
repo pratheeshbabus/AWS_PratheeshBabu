@@ -1,0 +1,37 @@
+resource "aws_ecr_repository" "backend" {
+  name                 = "tutedude-part3-flask-backend"
+  image_tag_mutability = "MUTABLE"
+  force_delete         = true
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+
+  tags = {
+    Project = "Tutedude-Terraform-Part3"
+    Service = "Flask-Backend"
+  }
+}
+
+resource "aws_ecr_repository" "frontend" {
+  name                 = "tutedude-part3-express-frontend"
+  image_tag_mutability = "MUTABLE"
+  force_delete         = true
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+
+  tags = {
+    Project = "Tutedude-Terraform-Part3"
+    Service = "Express-Frontend"
+  }
+}
+
+output "backend_ecr_url" {
+  value = aws_ecr_repository.backend.repository_url
+}
+
+output "frontend_ecr_url" {
+  value = aws_ecr_repository.frontend.repository_url
+}
