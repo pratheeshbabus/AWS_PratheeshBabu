@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Deploy Flask Backend') {
+            steps {
+                sshagent(credentials: ['jenkins-deploy-key']) {
+                    sh '''
+                        scp -o StrictHostKeyChecking=no \
+                            backend/app.py \
+                            backend/Dockerfile \
+                            backend/requirements.txt \
+                            sfm@10.10.4.66:/home/sfm/terraform-assignment/application/backend/
+
+                        ssh -o StrictHostKeyChecking=no sfm@10.10.4.66 \
+                            "cd /home/sfm/terraform-assignment/application && docker compose -p terraform-part2 -f compose.yaml up -d --build backend"
+                    '''
+                }
+            }
+        }
+    }
+}
