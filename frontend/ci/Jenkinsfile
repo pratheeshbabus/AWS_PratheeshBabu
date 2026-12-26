@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Deploy Express Frontend') {
+            steps {
+                sshagent(credentials: ['jenkins-deploy-key']) {
+                    sh '''
+                        scp -o StrictHostKeyChecking=no \
+                            frontend/server.js \
+                            frontend/package.json \
+                            frontend/package-lock.json \
+                            frontend/Dockerfile \
+                            sfm@10.10.4.66:/home/sfm/terraform-assignment/application/frontend/
+
+                        ssh -o StrictHostKeyChecking=no sfm@10.10.4.66 \
+                            "cd /home/sfm/terraform-assignment/application && docker compose -p terraform-part2 -f compose.yaml up -d --build frontend"
+                    '''
+                }
+            }
+        }
+    }
+}
